@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Name Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        
+        <header class="app-header">
+            <img src="logo.png" alt="Logo" class="header-logo" onerror="this.style.display='none'">
+            <h1>Name Finder</h1>
+        </header>
+
+        <div id="view-loading" style="text-align: center; color: #666;">
+            <p>Connecting to backend...</p>
+        </div>
+
+        <div id="view-config-users" class="hidden">
+            <h2>Who is voting?</h2>
+            <div id="user-inputs">
+                </div>
+            <button onclick="addUserInput(true)" style="width:100%; margin-top:10px; border-style:dashed;">+ Add Another User</button>
+            <button class="primary-btn" onclick="goToConfigCountries()">Next: Select Filters</button>
+        </div>
+
+        <div id="view-config-filters" class="hidden">
+            <h2>Filter Names</h2>
+            
+            <div style="margin-bottom: 15px;">
+                <h3>Genders</h3>
+                <label style="margin-right: 15px;"><input type="checkbox" name="gender" value="M" checked> Male</label>
+                <label><input type="checkbox" name="gender" value="F" checked> Female</label>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Countries</h3>
+                <button type="button" onclick="toggleSelectAll(this)" style="font-size: 0.8rem; padding: 4px 8px;">Select All</button>
+            </div>
+            
+            <div id="country-list" class="grid-list">
+                </div>
+            
+            <button class="primary-btn" onclick="submitConfiguration()">Start Game</button>
+            <button class="secondary-btn" onclick="initUserSetup()">Back</button>
+        </div>
+
+        <div id="view-user-select" class="hidden">
+            <h2>Who are you?</h2>
+            <div id="user-selection-list">
+                </div>
+            <button class="secondary-btn" onclick="showResults()">View Scoreboard</button>
+        </div>
+
+        <div id="view-voting" class="hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; color: #6b7280; font-size: 0.9rem; margin-bottom: 20px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span id="voting-user-display"></span>
+                    <span id="progress-display" style="background: #e5e7eb; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;">0 / 0</span>
+                </div>
+                <a href="#" onclick="location.reload()" style="color: inherit; text-decoration: underline;">Change User</a>
+            </div>
+            
+            <div id="voting-area" style="text-align:center; padding: 10px 0;">
+                </div>
+
+            <div style="margin-top: 20px; display: flex; justify-content: flex-start;">
+                <button id="btn-back" class="secondary-btn" onclick="goToPreviousName()" style="width: auto; display: none;">
+                    &larr; Back to Previous
+                </button>
+            </div>
+        </div>
+
+        <div id="view-finished" class="hidden" style="text-align: center;">
+            <h2 style="color: var(--success);">All Names Scored!</h2>
+            <p>You have reached the end of the list.</p>
+            <div style="margin-top: 30px;">
+                <button class="primary-btn" onclick="showResults()" style="margin-bottom: 15px;">View Final Scoreboard</button>
+                <button class="secondary-btn" onclick="reviewFromStart()">Start Over (Review)</button>
+                <button class="secondary-btn" onclick="location.reload()" style="margin-top: 15px; border:none; text-decoration: underline;">Switch User</button>
+            </div>
+        </div>
+
+        <div id="view-results" class="hidden">
+            <h2>Scoreboard</h2>
+            <p style="font-size: 0.85rem; color: #6b7280; margin-bottom: 15px;">Click on a row to see who voted what.</p>
+            <div id="results-area">
+                </div>
+            <button class="primary-btn" onclick="location.reload()">Back to Menu</button>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal(event)">
+        <div class="modal-content">
+            <h3 id="modal-title">Name Details</h3>
+            <div id="modal-body">Loading...</div>
+            <button class="primary-btn" onclick="closeModal(null)" style="margin-top: 20px;">Close</button>
+        </div>
+    </div>
+
+    <div id="match-overlay" class="modal-overlay hidden">
+        <div class="match-modal-content">
+            <div class="match-title">It's a Match!</div>
+            <div style="font-size: 4rem;">😍</div>
+            
+            <p style="margin: 20px 0; font-size: 1.1rem; line-height: 1.4;">
+                Everyone loves <br>
+                <strong id="match-name-display" style="font-size: 1.3rem; color: #111827;">this name</strong>!
+            </p>
+            
+            <button class="primary-btn" onclick="closeMatchModal()">Awesome!</button>
+        </div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="config.js"></script>
+    <script src="game.js"></script>
+    <script src="results.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

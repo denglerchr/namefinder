@@ -1,0 +1,7 @@
+*.csv
+*.exe
+names.db
+names.db-wal
+names.db-shm
+*.db
+.vscode/
