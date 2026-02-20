@@ -18,7 +18,7 @@ Screenshots can be found in the [docs/screenshots](docs/screenshots) folder.)
 
 ### Installation & Running
 
-You can download the application for your platform under the releases page.
+You can download the application for your platform under the [releases](https://github.com/denglerchr/namefinder/releases) page.
 You can then simply extract and run the binary (double-click on Windows). The name file is included in the package.
 
 For advanced users: you can of course build the application yourself or build a docker image.
